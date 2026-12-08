@@ -34,11 +34,11 @@ paths:
               schema: {type: array, items: {$ref: "#/components/schemas/Booking"}}
     post:
       summary: Create a booking
-        requestBody:
-          required: true
-          content:
-            application/json:
-              schema: {$ref: "#/components/schemas/BookingCreate"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/BookingCreate"}
       responses:
         "201":
           description: Booking created
