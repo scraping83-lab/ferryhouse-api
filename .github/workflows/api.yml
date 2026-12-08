@@ -1,0 +1,54 @@
+name: api
+on: 
+  push:
+    branches: [main]
+  pull_request:
+permissions: {contents: read, pages: write, id-token: write}
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run:  |
+          set -o pipefail
+          python scripts/check_contract.py | tee contract-report.md 
+      - if: always()
+        run: cat contract-report.md >> "$GITHUB_STEP_SUMMARY"
+
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python -c "import yaml; yaml.safe_load(open('openapi.yaml'))"
+      - run: mkdir site && cp docs/index.html openapi.yaml site/
+  deploy:
+    needs: [contract, docs]
+    if: github.ref == 'refs/head/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup=python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python -c "import yaml; yaml.safe_load(open('openapi.yaml'))"
+      - run: makdir site && cp does/index.html openapi.yaml site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifacts@v3
+        with:
+          path: site
+      - uses: actions/deploy-page@v4
+        id: deployment
+        
