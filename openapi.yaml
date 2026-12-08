@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info: 
+  title: Ferryhouse Booking API
+  version: 1.2.0
+paths:
+  /routes:
+    get:
+      summary: List routes
+      responses:
+        "200": 
+          description: All routes
+          content:
+            application: All routes
+            content: 
+              application/json:
+                schema: {type: array, items: {$ref: "#/components/schemas/Route"}}
+  /bookings/{booking_id}:
+    get:
+      summary: Fetch one booking
+      parameters:
+        - {name: booking_id, in: path, requried: true, schema: {type: string}}
+      responses:
+        "200":
+          description: The booking
+          content: 
+            application/json:
+              schema: {$ref: "#/components/schemas/Booking"}
+
+  /bookings:
+    post:
+      summary: Create a booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/BookingCreate"}
+      responses:
+        "201":
+          descripton: Booking created
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Booking"}
+components: 
+  schemas:
+    Route:
+      type: object
+      properties:
+        route_id: {type: string}
+        origin: {type: string}
+        destination: {type: string}
+        sail_time: {type: string}
+    Booking: 
+      type: object
+      properties:
+        booking_id: {type: string}
+        route_id: {type: string}
+        passenger_name: {type: string}
+        sail_date: {type: string}
+        status: {type: string, enum: [held, confirmed, cancelled]}
+    BookingCreate: 
+      type: object
+      required: [route_id, passenger_name, sail_date]
+      properties: 
+        route_id: {type: string}
+        passenger_name: {type: string}
+        sail_date: {type: string}
+        
