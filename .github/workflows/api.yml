@@ -35,20 +35,20 @@ jobs:
       - run: mkdir site && cp docs/index.html openapi.yaml site/
   deploy:
     needs: [contract, docs]
-    if: github.ref == 'refs/head/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup=python@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python -c "import yaml; yaml.safe_load(open('openapi.yaml'))"
-      - run: makdir site && cp does/index.html openapi.yaml site/
+      - run: mkdir site && cp docs/index.html openapi.yaml site/
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifacts@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - uses: actions/deploy-page@v4
+      - uses: actions/deploy-pages@v4
         id: deployment
         
