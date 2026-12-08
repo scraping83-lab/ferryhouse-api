@@ -18,7 +18,7 @@ sha = os.environ.get("BASE_SHA", "")
 try:
   raw = subprocess.run(["git", "show", sha + ":" + SPEC], capture_output=True, text=True, check=True).stdout
   base = yaml.safe_load(raw) or {}
-expect (subprocess.CalledProcessError, yaml.YAML Error):
+except (subprocess.CalledProcessError, yaml.YAML Error):
   base = {}
 with open(SPEC) as handle:
   current = yaml.safe_load(handle) or {}
