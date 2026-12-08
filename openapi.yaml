@@ -10,15 +10,13 @@ paths:
         "200": 
           description: All routes
           content:
-            application: All routes
-            content: 
-              application/json:
-                schema: {type: array, items: {$ref: "#/components/schemas/Route"}}
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/Route"}}
   /bookings/{booking_id}:
     get:
       summary: Fetch one booking
       parameters:
-        - {name: booking_id, in: path, requried: true, schema: {type: string}}
+        - {name: booking_id, in: path, required: true, schema: {type: string}}
       responses:
         "200":
           description: The booking
@@ -33,10 +31,10 @@ paths:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/BookingCreate"}
+            schema: {$ref: "#/components/schemas/BookingCreate"}
       responses:
         "201":
-          descripton: Booking created
+          description: Booking created
           content:
             application/json:
               schema: {$ref: "#/components/schemas/Booking"}
